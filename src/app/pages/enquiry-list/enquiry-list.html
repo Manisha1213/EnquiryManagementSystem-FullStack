@@ -1,0 +1,144 @@
+
+<div class="container mt-4">
+
+  <h2 class="mb-4">Enquiry Management Dashboard</h2>
+
+  <!-- Dashboard Cards -->
+  <div class="row mb-4">
+
+    <div class="col-md-4 mb-3">
+      <div class="card p-3 shadow-sm">
+        <h5>Total Enquiries</h5>
+        <h2>{{ totalEnquiries }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card p-3 shadow-sm">
+        <h5>Pending Enquiries</h5>
+        <h2>{{ pendingEnquiries }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card p-3 shadow-sm">
+        <h5>Completed Enquiries</h5>
+        <h2>{{ completedEnquiries }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Search and Filter -->
+  <div class="row mb-3">
+
+    <div class="col-md-5 mb-2">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search customer name"
+        [(ngModel)]="searchText"
+        (input)="searchEnquiries()">
+    </div>
+
+    <div class="col-md-4 mb-2">
+      <select
+        class="form-select"
+        [(ngModel)]="selectedStatus"
+        (change)="filterByStatus()">
+
+        <option value="">All Status</option>
+        <option value="1">Pending</option>
+        <option value="2">Completed</option>
+
+      </select>
+    </div>
+
+    <div class="col-md-3 mb-2">
+      <button
+        class="btn btn-primary w-100"
+        (click)="loadEnquiries()">
+        Refresh
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Enquiry Table -->
+  <div class="table-responsive">
+
+    <table class="table table-bordered table-striped">
+
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Customer Name</th>
+          <th>Mobile</th>
+          <th>Email</th>
+          <th>Message</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (item of enquiries; track item.enquiryId) {
+
+          <tr>
+
+            <td>{{ item.enquiryId }}</td>
+
+            <td>{{ item.customerName }}</td>
+
+            <td>{{ item.mobileNumber }}</td>
+
+            <td>{{ item.email }}</td>
+
+            <td>{{ item.message }}</td>
+
+            <td>
+
+              <select
+                class="form-select"
+                [ngModel]="item.enquiryStatusId"
+                (ngModelChange)="updateStatus(item, $event)">
+
+                <option [ngValue]="1">Pending</option>
+                <option [ngValue]="2">Completed</option>
+
+              </select>
+
+            </td>
+
+            <td>
+
+              <button
+                class="btn btn-danger btn-sm"
+                (click)="deleteEnquiry(item.enquiryId)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+        }
+
+        @if (enquiries.length === 0) {
+
+          <tr>
+            <td colspan="7" class="text-center">
+              No Enquiries Found
+            </td>
+          </tr>
+
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

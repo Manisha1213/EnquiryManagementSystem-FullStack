@@ -1,0 +1,110 @@
+<div class="parent">
+  <div class="container">
+    <div class="form-container">
+
+      <div class="form-header">
+        <i class="fas fa-envelope mb-3"></i>
+        <h2>New Enquiry</h2>
+        <p class="text-muted">Please fill in the form below</p>
+      </div>
+<form id="enquiryForm" (ngSubmit)="onSave()">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label for="enquiryTypeId" class="form-label">Enquiry Type</label>
+            <select
+              class="form-select"
+              id="enquiryTypeId"
+              name="enquiryTypeId"
+              [(ngModel)]="newEnquiryObj.enquiryTypeId">
+              <option value="">Select Type</option>
+              <option value="1">General</option>
+              <option value="2">Technical</option>
+              <option value="3">Billing</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label for="enquiryStatusId" class="form-label">Status</label>
+            <select
+              class="form-select"
+              id="enquiryStatusId"
+              name="enquiryStatusId"
+              [(ngModel)]="newEnquiryObj.enquiryStatusId">
+              <option value="">Select Status</option>
+              <option value="1">New</option>
+              <option value="2">In Progress</option>
+              <option value="3">Resolved</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label for="customerName" class="form-label">Customer Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="customerName"
+              name="customerName"
+              [(ngModel)]="newEnquiryObj.customerName"
+              required>
+          </div>
+
+          <div class="col-md-6">
+            <label for="mobileNumber" class="form-label">Mobile Number</label>
+            <input
+              type="text"
+              class="form-control"
+              id="mobileNumber"
+              name="mobileNumber"
+              [(ngModel)]="newEnquiryObj.mobileNumber"
+              required>
+          </div>
+
+          <div class="col-md-6">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="email"
+              name="email"
+              [(ngModel)]="newEnquiryObj.email"
+              required>
+          </div>
+
+          <div class="col-md-12">
+            <label for="message" class="form-label">Message</label>
+            <textarea
+              class="form-control"
+              id="message"
+              name="message"
+              rows="4"
+              [(ngModel)]="newEnquiryObj.message"
+              required>
+            </textarea>
+          </div>
+
+          <div class="col-md-12">
+            <label for="resolution" class="form-label">Resolution</label>
+            <textarea
+              class="form-control"
+              id="resolution"
+              name="resolution"
+              rows="3"
+              [(ngModel)]="newEnquiryObj.resolution">
+            </textarea>
+          </div>
+
+          <div class="col-12 text-center">
+            <button type="submit" class="btn btn-primary">
+              Submit Enquiry
+            </button>
+          </div>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
