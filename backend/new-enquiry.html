@@ -1,0 +1,200 @@
+
+
+<div class="parent">
+  <div class="container">
+    <div class="form-container">
+
+      <div class="form-header">
+        <i class="fas fa-envelope mb-3"></i>
+        <h2>New Enquiry</h2>
+        <p class="text-muted">Please fill in the form below</p>
+      </div>
+
+      <form id="enquiryForm" (ngSubmit)="onSave()" #enquiryForm="ngForm">
+
+        <div class="row g-3">
+
+          <!-- Enquiry Type -->
+          <div class="col-md-6">
+            <label class="form-label">Enquiry Type</label>
+            <select class="form-select"
+              name="enquiryTypeId"
+              [(ngModel)]="newEnquiryObj.enquiryTypeId">
+              <option [ngValue]="1">General</option>
+              <option [ngValue]="2">Technical</option>
+              <option [ngValue]="3">Billing</option>
+            </select>
+          </div>
+
+          <!-- Status -->
+          <div class="col-md-6">
+            <label class="form-label">Status</label>
+            <select class="form-select"
+              name="enquiryStatusId"
+              [(ngModel)]="newEnquiryObj.enquiryStatusId">
+              <option [ngValue]="1">Pending</option>
+              <option [ngValue]="2">Completed</option>
+            </select>
+          </div>
+
+          <!-- Customer Name -->
+          <div class="col-md-6">
+            <label class="form-label">Customer Name</label>
+            <input type="text" class="form-control"
+              name="customerName"
+              [(ngModel)]="newEnquiryObj.customerName"
+              #customerName="ngModel"
+              required
+              minlength="3">
+
+            @if (customerName.invalid && (customerName.touched || submitted)) {
+              <small class="text-danger">
+                Name is required (minimum 3 characters).
+              </small>
+            }
+          </div>
+
+          <!-- Mobile -->
+          <div class="col-md-6">
+            <label class="form-label">Mobile Number</label>
+            <input type="text" class="form-control"
+              name="mobileNumber"
+              [(ngModel)]="newEnquiryObj.mobileNumber"
+              #mobileNumber="ngModel"
+              required
+              pattern="[0-9]{10}"
+              maxlength="10">
+
+            @if (mobileNumber.invalid && (mobileNumber.touched || submitted)) {
+              <small class="text-danger">
+                Enter a valid 10-digit mobile number.
+              </small>
+            }
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control"
+              name="email"
+              [(ngModel)]="newEnquiryObj.email"
+              #email="ngModel"
+              required
+              email>
+
+            @if (email.invalid && (email.touched || submitted)) {
+              <small class="text-danger">
+                Enter a valid email address.
+              </small>
+            }
+          </div>
+
+          <!-- Customer Message -->
+          <div class="col-md-12">
+            <label class="form-label">Customer Message</label>
+
+            <textarea class="form-control"
+              name="message"
+              rows="4"
+              [(ngModel)]="newEnquiryObj.message"
+              #message="ngModel"
+              required
+              minlength="5"></textarea>
+
+            @if (message.invalid && (message.touched || submitted)) {
+              <small class="text-danger">
+                Message is required (minimum 5 characters).
+              </small>
+            }
+          </div>
+
+          <!-- AI Buttons -->
+          <div class="col-md-12">
+            <div class="border rounded p-3">
+
+              <h5 class="mb-3">✨ AI Assistant</h5>
+
+              <div class="d-flex flex-wrap gap-2">
+
+                <button type="button"
+                  class="btn btn-outline-primary"
+                  (click)="onClassify()"
+                  [disabled]="isClassifying || !newEnquiryObj.message.trim()">
+
+                  {{ isClassifying ? 'Classifying...' : 'Classify Enquiry' }}
+                </button>
+
+                <button type="button"
+                  class="btn btn-outline-success"
+                  (click)="onGenerateSummary()"
+                  [disabled]="isSummarizing || !newEnquiryObj.message.trim()">
+
+                  {{ isSummarizing ? 'Generating...' : 'Generate Summary' }}
+                </button>
+
+                <button type="button"
+                  class="btn btn-outline-info"
+                  (click)="onGenerateReply()"
+                  [disabled]="isGeneratingReply || !newEnquiryObj.message.trim()">
+
+                  {{ isGeneratingReply ? 'Generating...' : 'Suggest Reply' }}
+                </button>
+
+              </div>
+
+              <!-- Classification Result -->
+              @if (aiCategory) {
+                <div class="alert alert-primary mt-3 mb-0">
+                  <strong>AI Classification:</strong>
+                  {{ aiCategory }}
+                </div>
+              }
+
+              <!-- Summary Result -->
+              @if (aiSummary) {
+                <div class="alert alert-success mt-3 mb-0">
+                  <strong>AI Summary:</strong>
+                  <p class="mb-0 mt-2">{{ aiSummary }}</p>
+                </div>
+              }
+
+              <!-- Suggested Reply -->
+              @if (suggestedReply) {
+                <div class="alert alert-info mt-3 mb-0">
+                  <strong>Suggested Customer Reply:</strong>
+                  <p class="mb-2 mt-2">{{ suggestedReply }}</p>
+
+                  <button type="button"
+                    class="btn btn-sm btn-outline-dark"
+                    (click)="newEnquiryObj.resolution = suggestedReply">
+                    Use as Resolution
+                  </button>
+                </div>
+              }
+
+            </div>
+          </div>
+
+          <!-- Resolution -->
+          <div class="col-md-12">
+            <label class="form-label">Resolution</label>
+            <textarea class="form-control"
+              name="resolution"
+              rows="3"
+              [(ngModel)]="newEnquiryObj.resolution">
+            </textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="col-12 text-center">
+            <button type="submit" class="btn btn-primary">
+              Submit Enquiry
+            </button>
+          </div>
+
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>

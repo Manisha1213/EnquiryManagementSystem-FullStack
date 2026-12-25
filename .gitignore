@@ -49,3 +49,6 @@ Thumbs.db
 EnquiryApp_Angular/
 node_modules/
 dist/
+# Keep backend secrets private
+**/appsettings.json
+**/appsettings.Development.json

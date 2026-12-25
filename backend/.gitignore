@@ -1,0 +1,18 @@
+# Build files
+bin/
+obj/
+
+# Visual Studio
+.vs/
+.vscode/
+
+# Environment variables
+.env
+.env.*
+
+# User-specific files
+*.user
+*.suo
+
+# Logs
+*.log
